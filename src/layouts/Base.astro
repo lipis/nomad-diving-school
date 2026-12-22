@@ -1,5 +1,6 @@
 ---
-import { Phone, Mail, MapPin } from '@lucide/astro'
+import { Phone, Mail, MapPin, MapPinned } from '@lucide/astro'
+import Facebook from '../components/Facebook.astro'
 import { Image } from 'astro:assets'
 import '../styles/global.css'
 import { href, langs, meta, pages, ui, type Lang, type Page } from '../i18n'
@@ -124,9 +125,9 @@ const navPages = pages.filter((p) => p !== 'home')
           <a href={`mailto:${site.email}`}><Mail size={16} />{site.email}</a>
           <span><MapPin size={16} />{site.address[lang]}</span>
           <span class="social">
-            <a href={site.instagram}>Instagram {site.instagramHandle}</a>
-            <a href={site.facebook}>Facebook</a>
-            <a href={site.maps}>Google Maps</a>
+            <a href={site.instagram} aria-label={`Instagram ${site.instagramHandle}`} title={`Instagram ${site.instagramHandle}`}><Instagram size={20} /></a>
+            <a href={site.facebook} aria-label="Facebook" title="Facebook"><Facebook size={20} /></a>
+            <a href={site.maps} aria-label="Google Maps" title="Google Maps"><MapPinned size={20} /></a>
           </span>
         </div>
       </div>
@@ -160,7 +161,9 @@ const navPages = pages.filter((p) => p !== 'home')
   .langs { display: flex; gap: 18px; margin-top: 18px; }
   .langs a { display: inline-flex; align-items: center; gap: 6px; }
   .langs a[aria-current] { color: var(--oc-white); font-weight: 700; }
-  .social { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+  .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgb(255 255 255 / 0.08); color: var(--oc-white); transition: background 0.15s; }
+  .social a:hover { background: var(--brand); }
   .copy { border-top: 1px solid var(--oc-gray-8); margin-top: 40px; padding-top: 20px; color: var(--oc-gray-6); }
 
   @media (max-width: 1100px) {

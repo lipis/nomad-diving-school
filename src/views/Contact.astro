@@ -1,4 +1,6 @@
 ---
+import Instagram from '../components/Instagram.astro'
+import Facebook from '../components/Facebook.astro'
 import { Phone, Mail, MapPin, Clock, Heart, Navigation } from '@lucide/astro'
 import Base from '../layouts/Base.astro'
 import PageHead from '../components/PageHead.astro'
@@ -37,7 +39,7 @@ const rows = [
         {rows.map((r) => (
           <div><dt><r.icon size={18} />{r.k[lang]}</dt><dd>{r.to ? <a href={r.to}>{r.v}</a> : r.v}</dd></div>
         ))}
-        <div><dt><Heart size={18} />{c.social[lang]}</dt><dd class="social"><a href={site.instagram}>Instagram {site.instagramHandle}</a><a href={site.facebook}>Facebook</a></dd></div>
+        <div><dt><Heart size={18} />{c.social[lang]}</dt><dd class="social"><a href={site.instagram}><Instagram size={18} />{site.instagramHandle}</a><a href={site.facebook}><Facebook size={18} />Facebook</a></dd></div>
       </dl>
       <div class="ctas">
         <a class="btn btn-primary" href={site.phoneHref}><Phone size={18} />{ui.call[lang]} {site.phone}</a>
@@ -56,7 +58,8 @@ const rows = [
   .info dt :global(svg) { color: var(--brand); flex: none; }
   .info dd { margin: 0; font-weight: 700; }
   .info a:hover { color: var(--brand); }
-  .social { display: flex; gap: 16px; }
+  .social { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .social a { display: inline-flex; align-items: center; gap: 6px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .map { width: 100%; aspect-ratio: 1; border: 0; border-radius: var(--radius); background: var(--oc-gray-1); }
   @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .map { aspect-ratio: 4 / 3; } }
