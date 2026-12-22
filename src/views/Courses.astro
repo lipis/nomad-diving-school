@@ -25,10 +25,12 @@ const c = {
 <Base lang={lang} page="courses">
   <PageHead eyebrow={c.eyebrow[lang]} title={c.title[lang]} lead={c.lead[lang]} image={img.openWater} />
 
-  <section class="wrap included">
-    <h3>{c.included[lang]}</h3>
-    <ul>{included.map((i) => <li>{i[lang]}</li>)}</ul>
-    <p>{c.deposit[lang]}</p>
+  <section class="wrap">
+    <div class="included">
+      <h3>{c.included[lang]}</h3>
+      <ul>{included.map((i) => <li>{i[lang]}</li>)}</ul>
+      <p>{c.deposit[lang]}</p>
+    </div>
   </section>
 
   <div class="wrap groups">
