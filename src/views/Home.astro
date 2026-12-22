@@ -7,6 +7,16 @@ import Reviews from '../components/Reviews.astro'
 import Instagram from '../components/Instagram.astro'
 import { href, ui, type Lang } from '../i18n'
 import { site, img, reviews, team } from '../data/content'
+import igOctopus from '../assets/images/ig/octopus-suckers.jpg'
+import igTriplefin from '../assets/images/ig/triplefin.jpg'
+import igShoal from '../assets/images/ig/fish-shoal.jpg'
+import igMoray from '../assets/images/ig/moray-night.jpg'
+const igPhotos = [
+  { src: igShoal, alt: { en: 'A school of fish over seagrass', el: 'Κοπάδι ψαριών πάνω από ποσειδωνία' } },
+  { src: igOctopus, alt: { en: 'Close-up of octopus suckers', el: 'Κοντινό σε βεντούζες χταποδιού' } },
+  { src: igMoray, alt: { en: 'A moray eel on a night dive', el: 'Σμέρνα σε νυχτερινή κατάδυση' } },
+  { src: igTriplefin, alt: { en: "A Guichenot's triplefin on red rock", el: 'Τριπτερύγιο σε κόκκινο βράχο' } },
+]
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const eur = (n: number) => (lang === 'el' ? `${n} €` : `€${n}`)
@@ -122,6 +132,11 @@ const offers = [
       <span><b>{c.follow[lang]}</b><br /><span class="sub">{c.followSub[lang]}</span></span>
       <span class="handle">{site.instagramHandle} →</span>
     </a>
+    <ul class="ig-grid">
+      {igPhotos.map((ph) => (
+        <li><a href={site.instagram}><Image src={ph.src} alt={ph.alt[lang]} widths={[320, 640]} sizes="(max-width: 700px) 50vw, 300px" loading="lazy" /></a></li>
+      ))}
+    </ul>
   </section>
 
   <Cta lang={lang} />
@@ -165,6 +180,10 @@ const offers = [
   .person q { font-weight: 700; }
 
   .insta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 32px; transition: border-color 0.15s; }
+  .ig-grid { list-style: none; padding: 0; margin: -12px 0 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .ig-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block; transition: transform 0.2s; }
+  .ig-grid a:hover img { transform: scale(1.02); }
+  @media (max-width: 700px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .insta:hover { border-color: var(--oc-pink-5); }
   .insta .icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; color: var(--oc-white); background: linear-gradient(45deg, var(--oc-yellow-5), var(--oc-pink-6) 55%, var(--oc-violet-6)); flex: none; }
   .insta b { font-size: 20px; letter-spacing: -0.02em; }
