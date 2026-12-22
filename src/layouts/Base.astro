@@ -137,7 +137,7 @@ const navPages = pages.filter((p) => p !== 'home')
   .bar { display: flex; align-items: center; gap: 24px; height: 80px; }
   .logo { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; white-space: nowrap; }
   .logo img { width: 40px; height: auto; border-radius: 6px; }
-  .menu { margin-left: auto; display: flex; gap: 26px; font-weight: 600; color: var(--muted); }
+  .menu { margin-left: auto; display: flex; gap: 24px; white-space: nowrap; font-weight: 600; color: var(--muted); }
   .menu a:hover, .menu a[aria-current] { color: var(--brand); }
   .menu-btn { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer; }
   .lang { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
@@ -155,7 +155,7 @@ const navPages = pages.filter((p) => p !== 'home')
   .social { display: flex; gap: 16px; margin-top: 8px; }
   .copy { border-top: 1px solid var(--oc-gray-8); margin-top: 40px; padding-top: 20px; color: var(--oc-gray-6); }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1100px) {
     .bar { gap: 12px; height: 68px; }
     .logo { font-size: 16px; }
     .menu-btn { display: grid; order: 3; }
