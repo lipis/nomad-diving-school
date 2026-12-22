@@ -1,0 +1,45 @@
+---
+import '../styles/global.css'
+import { site, images } from '../data/site'
+
+interface Props {
+  title: string
+  description: string
+}
+const { title, description } = Astro.props
+const base = import.meta.env.BASE_URL
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={images.hero} />
+    <meta name="theme-color" content="#1098ad" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://static.wixstatic.com" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SportsActivityLocation',
+      name: site.name,
+      telephone: site.phone,
+      email: site.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Neos Marmaras',
+        postalCode: '63081',
+        addressRegion: 'Halkidiki',
+        addressCountry: 'GR',
+      },
+      openingHours: 'Mo-Su 09:00-21:00',
+      sameAs: [site.instagram, site.facebook],
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

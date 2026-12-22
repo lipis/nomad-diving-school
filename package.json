@@ -1,0 +1,17 @@
+{
+  "name": "nomad-diving-school",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website for Nomad Diving School, Neos Marmaras, Halkidiki",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "astro": "^7.5.3",
+    "open-color": "^1.9.1"
+  }
+}
