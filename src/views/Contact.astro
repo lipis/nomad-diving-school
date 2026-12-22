@@ -36,7 +36,7 @@ const rows = [
         {rows.map((r) => (
           <div><dt>{r.k[lang]}</dt><dd>{r.to ? <a href={r.to}>{r.v}</a> : r.v}</dd></div>
         ))}
-        <div><dt>{c.social[lang]}</dt><dd class="social"><a href={site.instagram}>Instagram</a><a href={site.facebook}>Facebook</a></dd></div>
+        <div><dt>{c.social[lang]}</dt><dd class="social"><a href={site.instagram}>Instagram {site.instagramHandle}</a><a href={site.facebook}>Facebook</a></dd></div>
       </dl>
       <div class="ctas">
         <a class="btn btn-primary" href={site.phoneHref}>{ui.call[lang]} {site.phone}</a>

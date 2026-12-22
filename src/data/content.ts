@@ -23,6 +23,7 @@ export const site = {
   maps: 'https://maps.app.goo.gl/dZ7D54s1y1KPkSQQ6',
   mapEmbed: 'https://www.google.com/maps?q=Nomad+Diving+School,+Neos+Marmaras&output=embed',
   instagram: 'https://www.instagram.com/nomaddivingschool/',
+  instagramHandle: '@nomaddivingschool',
   facebook: 'https://www.facebook.com/Nomaddivingschool/',
   ssi: 'https://www.divessi.com/en/divecenter/nomad-diving-school-chalkidiki-greece-718131',
   rating: { score: '5.0', count: 243 },

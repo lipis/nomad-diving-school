@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import '../styles/global.css'
 import { href, langs, meta, pages, ui, type Lang, type Page } from '../i18n'
 import { site, img, pageMeta } from '../data/content'
+import Instagram from '../components/Instagram.astro'
 
 interface Props {
   lang: Lang
@@ -80,6 +81,7 @@ const navPages = pages.filter((p) => p !== 'home')
         <button class="menu-btn" type="button" aria-label={ui.menu[lang]} aria-controls="menu" aria-expanded="false">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
         </button>
+        <a class="ig" href={site.instagram} title={site.instagramHandle} aria-label={`Instagram ${site.instagramHandle}`}><Instagram size={22} /></a>
         <a class="lang" href={href(other, page)} hreflang={meta[other].html} lang={meta[other].html} title={meta[other].name}>
           <span class={`fi fi-${meta[other].flag}`} aria-hidden="true"></span>
           <span>{other.toUpperCase()}</span>
@@ -121,7 +123,7 @@ const navPages = pages.filter((p) => p !== 'home')
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <span>{site.address[lang]}</span>
           <span class="social">
-            <a href={site.instagram}>Instagram</a>
+            <a href={site.instagram}>Instagram {site.instagramHandle}</a>
             <a href={site.facebook}>Facebook</a>
             <a href={site.maps}>Google Maps</a>
           </span>
@@ -140,6 +142,8 @@ const navPages = pages.filter((p) => p !== 'home')
   .menu { margin-left: auto; display: flex; gap: 24px; white-space: nowrap; font-weight: 600; color: var(--muted); }
   .menu a:hover, .menu a[aria-current] { color: var(--brand); }
   .menu-btn { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer; }
+  .ig { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ink); }
+  .ig:hover { color: var(--brand); background: var(--brand-soft); }
   .lang { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
   .lang:hover { border-color: var(--brand); }
   .lang .fi { width: 22px; line-height: 16px; border-radius: 3px; }
@@ -152,7 +156,7 @@ const navPages = pages.filter((p) => p !== 'home')
   .langs { display: flex; gap: 18px; margin-top: 18px; }
   .langs a { display: inline-flex; align-items: center; gap: 6px; }
   .langs a[aria-current] { color: var(--oc-white); font-weight: 700; }
-  .social { display: flex; gap: 16px; margin-top: 8px; }
+  .social { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
   .copy { border-top: 1px solid var(--oc-gray-8); margin-top: 40px; padding-top: 20px; color: var(--oc-gray-6); }
 
   @media (max-width: 1100px) {
@@ -162,7 +166,7 @@ const navPages = pages.filter((p) => p !== 'home')
     .menu { display: none; }
     .menu.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 68px; left: 0; right: 0; background: var(--oc-white); border-bottom: 1px solid var(--line); padding: 8px clamp(16px, 4vw, 40px) 16px; font-size: 18px; }
     .menu.open a { padding: 12px 0; }
-    .lang { margin-left: auto; }
+    .ig { margin-left: auto; }
     .book { display: none; }
     .cols { grid-template-columns: minmax(0, 1fr); }
   }

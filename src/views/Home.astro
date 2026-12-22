@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import Cta from '../components/Cta.astro'
 import Reviews from '../components/Reviews.astro'
+import Instagram from '../components/Instagram.astro'
 import { href, ui, type Lang } from '../i18n'
 import { site, img, reviews, team } from '../data/content'
 interface Props { lang: Lang }
@@ -31,6 +32,8 @@ const c = {
     el: 'Ο Γιάγκος καταδύεται σε αυτούς τους υφάλους πάνω από δύο δεκαετίες. Η Vivi είναι θαλάσσια οικολόγος και ξέρει κάθε ψάρι με το όνομά του.',
   },
   meet: { en: 'Meet the team', el: 'Γνωρίστε την ομάδα' },
+  follow: { en: 'Follow our dives on Instagram', el: 'Ακολουθήστε τις καταδύσεις μας στο Instagram' },
+  followSub: { en: 'Octopus, night dives, clean-ups and first breaths underwater, posted all season.', el: 'Χταπόδια, νυχτερινές καταδύσεις, καθαρισμοί και πρώτες ανάσες κάτω από το νερό, όλη τη σεζόν.' },
 }
 
 const offers = [
@@ -111,6 +114,15 @@ const offers = [
   </section>
 
   <Reviews lang={lang} />
+
+  <section class="wrap">
+    <a class="insta" href={site.instagram}>
+      <span class="icon"><Instagram size={32} /></span>
+      <span><b>{c.follow[lang]}</b><br /><span class="sub">{c.followSub[lang]}</span></span>
+      <span class="handle">{site.instagramHandle} →</span>
+    </a>
+  </section>
+
   <Cta lang={lang} />
 </Base>
 
@@ -146,6 +158,13 @@ const offers = [
   .person h3 { font-size: 19px; }
   .person p { color: var(--soft); font-size: 15px; }
   .person q { font-weight: 700; }
+
+  .insta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 32px; transition: border-color 0.15s; }
+  .insta:hover { border-color: var(--oc-pink-5); }
+  .insta .icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; color: var(--oc-white); background: linear-gradient(45deg, var(--oc-yellow-5), var(--oc-pink-6) 55%, var(--oc-violet-6)); flex: none; }
+  .insta b { font-size: 20px; letter-spacing: -0.02em; }
+  .insta .sub { color: var(--muted); }
+  .insta .handle { margin-left: auto; font-weight: 800; color: var(--oc-pink-7); }
 
   @media (max-width: 900px) {
     .hero, .team { grid-template-columns: minmax(0, 1fr); }
