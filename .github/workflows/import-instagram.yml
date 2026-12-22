@@ -1,0 +1,26 @@
+name: Import Instagram photos (one-off)
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download
+        run: |
+          set -e
+          mkdir -p src/assets/images/ig
+          dl() { curl -fsSL -A "Mozilla/5.0" -o "src/assets/images/ig/$1.jpg" "$2"; file "src/assets/images/ig/$1.jpg"; }
+          dl octopus-suckers 'https://scontent.cdninstagram.com/v/t51.82787-15/825325354_18010043681967007_6291569279253820875_n.jpg?stp=c259.0.777.777a_dst-jpg_e35_s640x640_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=55HWgK7B1C0Q7kNvwFB1HbJ&_nc_oc=AdrNWe4_YjbY_t_tjhBHwvXr1Yqmyc0DdcI2Lt4hmP8IGKJmLCzIqUrOZUIuIcgNTUDxoPYkzmq2nKPmofKdgeYD&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=LGkS2bP8Grg8CsoW_yzc7Q&_nc_ss=7b789&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXoXVaeQtKiI4p_SkRfjfx7Hv-55ZAqzlZEUeDjbV2OxA&oe=6B304AC4'
+          dl triplefin 'https://scontent.cdninstagram.com/v/t51.82787-15/825325218_18010042781967007_2779543694046520625_n.jpg?stp=c271.0.813.813a_dst-jpg_e35_s640x640_tt6&_nc_cat=100&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=bzUpvJsS08wQ7kNvwEB7QAF&_nc_oc=AdrFX8_PuBeDJPUDcz7JbrcHuTVHCA9uGCxVc7HXVbYiywrpOMnZgqYK4SfF1DocsEi7Y4A813THmDgHMn8Z-MNp&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=9uVIer4GrjS8KdwI1Y2gfg&_nc_ss=7b789&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQVJYqPzozwxNWAyUNxyb1mEFrhjVvSp1EZ2nMEt-q80Eg&oe=6B3038A1'
+          dl fish-shoal 'https://scontent.cdninstagram.com/v/t51.82787-15/815920811_18009098273967007_1318025692134476667_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=BoOW9e8Gt2UQ7kNvwF-La62&_nc_oc=Adpk7ikv4LZePPJBMvA0AE7Fy178cgAlsO2HU7mslj63X9RQCqm5vW5VQ5_kS2uwOjW0yAy0wol3_7B8Q8BO4Xz-&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=SYgAh0CyV-XE54Ily39_nQ&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWvSkij-apyEE-KPTkTRtxdHQmRXwgKCTGTNjhzp8Y65A&oe=6B3051D8'
+          dl diver-blue 'https://scontent.cdninstagram.com/v/t51.82787-15/814535212_18008800307967007_7735052347652900550_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=100&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=L4Xtmj6QYqAQ7kNvwEB9X4o&_nc_oc=AdpuQDxcSxz3LTwtJBdhl9WP80Fu_-2e-CAGWynW1jDYVM043n7g4yTCYP13yV6PlM78SYe_c9w-X3n5LiP_qlnc&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=fqQrwZZU25R9fRAnffIklA&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXDDW7UYn8nb22OVlYTa4rE950qxWUAMJ4MEjaEbpkQSA&oe=6B303E2A'
+          dl moray-night 'https://scontent.cdninstagram.com/v/t51.82787-15/799983472_18007365461967007_1636552934770824780_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=5KoryL_kZGYQ7kNvwF3GU37&_nc_oc=AdrMdQMbk1bORde74PUDaW1b9kh0MrtzPNF99MceIUn9kTMr9_V4OvsBM1025KdRxyETAwsPpwYdNKQ5w1FJI7ib&_nc_zt=23&_nc_ht=scontent.cdninstagram.com&_nc_gid=OsA78IsR7aNucO9zrA8dkQ&_nc_ss=7b789&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVybdxCB4cjLh2gLAb76kuAtJcuqamEoQcFimJWGb5l-g&oe=6B306F0D'
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898531+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/images/ig
+          git commit -m "Import photos from the school's Instagram" && git push
