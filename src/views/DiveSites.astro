@@ -1,4 +1,5 @@
 ---
+import { MapPin, Star } from '@lucide/astro'
 import { Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import PageHead from '../components/PageHead.astro'
@@ -35,8 +36,8 @@ const c = {
       {diveSites.map((s, i) => (
         <li>
           <span class="n">{String(i + 1).padStart(2, '0')}</span>
-          <h3>{s.name}</h3>
-          <span class="r"><span class="stars">★</span> {s.rating} <small>{c.rated[lang]}</small></span>
+          <h3><MapPin size={20} class="pin" />{s.name}</h3>
+          <span class="r"><Star size={16} class="stars" fill="currentColor" /> {s.rating} <small>{c.rated[lang]}</small></span>
         </li>
       ))}
     </ol>
@@ -50,6 +51,9 @@ const c = {
   <Cta lang={lang} />
 </Base>
 <style>
+  .sites h3 { display: flex; align-items: center; gap: 8px; }
+  .sites .pin { color: var(--brand); flex: none; }
+  .r { display: inline-flex; align-items: center; gap: 4px; }
   .link { color: var(--brand); font-weight: 700; }
   .sites { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .sites li { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; gap: 10px; }

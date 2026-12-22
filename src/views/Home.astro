@@ -1,4 +1,5 @@
 ---
+import { Award, Anchor, BadgeCheck, Sparkles, GraduationCap, Ship, ArrowRight } from '@lucide/astro'
 import { Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import Cta from '../components/Cta.astro'
@@ -21,9 +22,9 @@ const c = {
   all: { en: 'All courses', el: 'Όλα τα σεμινάρια' },
   open: { en: 'Open daily · 9:00–21:00', el: 'Ανοιχτά καθημερινά · 9:00–21:00' },
   stats: [
-    { v: { en: '22 yrs', el: '22 χρόνια' }, l: { en: 'diving experience', el: 'εμπειρία στην κατάδυση' } },
-    { v: { en: '10,000+', el: '10.000+' }, l: { en: 'dives logged', el: 'καταδύσεις' } },
-    { v: { en: 'SSI', el: 'SSI' }, l: { en: 'Instructor Training Center', el: 'Κέντρο εκπαίδευσης εκπαιδευτών' } },
+    { icon: Award, v: { en: '22 yrs', el: '22 χρόνια' }, l: { en: 'diving experience', el: 'εμπειρία στην κατάδυση' } },
+    { icon: Anchor, v: { en: '10,000+', el: '10.000+' }, l: { en: 'dives logged', el: 'καταδύσεις' } },
+    { icon: BadgeCheck, v: { en: 'SSI', el: 'SSI' }, l: { en: 'Instructor Training Center', el: 'Κέντρο εκπαίδευσης εκπαιδευτών' } },
   ],
   pick: { en: 'Pick your first dive', el: 'Διαλέξτε την πρώτη σας κατάδυση' },
   team: { en: 'Dive with people who live here', el: 'Καταδυθείτε με ανθρώπους που ζουν εδώ' },
@@ -40,17 +41,17 @@ const offers = [
   {
     title: { en: 'Try Scuba', el: 'Δοκιμαστική κατάδυση' },
     text: { en: '2 hours, no experience needed. Certificate included.', el: '2 ώρες, χωρίς εμπειρία. Με βεβαίωση συμμετοχής.' },
-    price: 100, image: img.tryScuba, to: href(lang, 'courses', '#try-scuba'),
+    icon: Sparkles, price: 100, image: img.tryScuba, to: href(lang, 'courses', '#try-scuba'),
   },
   {
     title: { en: 'Open Water Diver', el: 'Open Water Diver' },
     text: { en: '3 days to a lifetime certification, valid worldwide.', el: '3 ημέρες για δίπλωμα ζωής, με παγκόσμια ισχύ.' },
-    price: 500, image: img.openWater, to: href(lang, 'courses', '#beginner'),
+    icon: GraduationCap, price: 500, image: img.openWater, to: href(lang, 'courses', '#beginner'),
   },
   {
     title: { en: '2 guided boat dives', el: '2 καταδύσεις με σκάφος' },
     text: { en: 'For certified divers. One day, full equipment.', el: 'Για πιστοποιημένους δύτες. Μία ημέρα, με πλήρη εξοπλισμό.' },
-    price: 130, image: img.boat, to: href(lang, 'diving'),
+    icon: Ship, price: 130, image: img.boat, to: href(lang, 'diving'),
   },
 ]
 ---
@@ -61,11 +62,11 @@ const offers = [
       <h1>{c.h1a[lang]} <em>{c.h1b[lang]}</em></h1>
       <p class="lead">{c.sub[lang]}</p>
       <div class="ctas">
-        <a class="btn btn-primary" href={href(lang, 'contact')}>{c.try[lang]} · {eur(100)}</a>
+        <a class="btn btn-primary" href={href(lang, 'contact')}><Sparkles size={18} />{c.try[lang]} · {eur(100)}</a>
         <a class="btn btn-outline" href={href(lang, 'courses')}>{c.all[lang]}</a>
       </div>
       <dl class="stats">
-        {c.stats.map((s) => <div><dt>{s.v[lang]}</dt><dd>{s.l[lang]}</dd></div>)}
+        {c.stats.map((s) => <div><dt><s.icon size={22} class="ic" />{s.v[lang]}</dt><dd>{s.l[lang]}</dd></div>)}
       </dl>
     </div>
     <figure class="photo">
@@ -87,9 +88,9 @@ const offers = [
           <a class="card" href={o.to}>
             <Image src={o.image} alt="" widths={[400, 800]} sizes="(max-width: 900px) 100vw, 400px" />
             <div>
-              <h3>{o.title[lang]}</h3>
+              <h3><o.icon size={22} class="ic" />{o.title[lang]}</h3>
               <p>{o.text[lang]}</p>
-              <span class="price"><b>{eur(o.price)}</b><span>{ui.learnMore[lang]} →</span></span>
+              <span class="price"><b>{eur(o.price)}</b><span>{ui.learnMore[lang]} <ArrowRight size={18} /></span></span>
             </div>
           </a>
         ))}
@@ -133,6 +134,10 @@ const offers = [
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin: 36px 0 44px; }
   .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 24px clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); padding-top: 26px; }
   .stats dt { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .stats dt { display: flex; align-items: center; gap: 8px; }
+  .stats .ic, .card h3 .ic { color: var(--brand); flex: none; }
+  .card h3 { display: flex; align-items: center; gap: 10px; }
+  .price span { display: inline-flex; align-items: center; gap: 4px; }
   .stats dd { margin: 0; color: var(--soft); font-size: 14px; }
   .photo { position: relative; margin: 0; }
   .photo img { width: 100%; height: clamp(420px, 60vw, 640px); object-fit: cover; border-radius: 32px; }
@@ -154,7 +159,7 @@ const offers = [
   .team { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
   .people { display: grid; gap: 16px; }
   .person { display: flex; gap: 20px; align-items: center; padding: 20px; border: 1px solid var(--line); border-radius: 20px; }
-  .person img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+  .person img { width: 96px; height: 96px; border-radius: 24px; object-fit: cover; flex: none; }
   .person h3 { font-size: 19px; }
   .person p { color: var(--soft); font-size: 15px; }
   .person q { font-weight: 700; }

@@ -1,4 +1,5 @@
 ---
+import { Sparkles, GraduationCap, Compass, Award, Baby, LifeBuoy, CircleCheck } from '@lucide/astro'
 import Base from '../layouts/Base.astro'
 import PageHead from '../components/PageHead.astro'
 import PriceList from '../components/PriceList.astro'
@@ -8,6 +9,7 @@ import { img, courseGroups, included } from '../data/content'
 interface Props { lang: Lang }
 const { lang } = Astro.props
 const ids = ['try-scuba', 'beginner', 'continue', 'specialties', 'kids', 'pro']
+const icons = [Sparkles, GraduationCap, Compass, Award, Baby, LifeBuoy]
 const c = {
   eyebrow: { en: 'SSI courses · 2026 prices', el: 'Σεμινάρια SSI · τιμές 2026' },
   title: { en: 'Learn to dive, then keep going', el: 'Μάθετε κατάδυση και συνεχίστε' },
@@ -28,7 +30,7 @@ const c = {
   <section class="wrap">
     <div class="included">
       <h3>{c.included[lang]}</h3>
-      <ul>{included.map((i) => <li>{i[lang]}</li>)}</ul>
+      <ul>{included.map((i) => <li><CircleCheck size={16} />{i[lang]}</li>)}</ul>
       <p>{c.deposit[lang]}</p>
     </div>
   </section>
@@ -37,6 +39,7 @@ const c = {
     {courseGroups.map((g, n) => (
       <section class="group" id={ids[n]}>
         <div>
+          {(() => { const I = icons[n]; return <span class="gi"><I size={26} /></span> })()}
           <h2>{g.title[lang]}</h2>
           {g.intro && <p class="lead">{g.intro[lang]}</p>}
         </div>
@@ -51,7 +54,9 @@ const c = {
   .included { background: var(--brand-soft); border-radius: var(--radius); padding: 28px clamp(20px, 3vw, 36px); display: grid; gap: 12px; }
   .included ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
   .included li { background: var(--oc-white); border-radius: 99px; padding: 6px 14px; font-weight: 600; }
-  .included li::before { content: '✓ '; color: var(--brand); }
+  .included li { display: inline-flex; align-items: center; gap: 6px; }
+  .included li :global(svg) { color: var(--brand); }
+  .gi { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--brand-soft); color: var(--brand); margin-bottom: 16px; }
   .included p { color: var(--muted); font-size: 15px; }
   .groups { display: grid; gap: clamp(48px, 7vw, 80px); padding-block: clamp(48px, 7vw, 88px) 0; }
   .group { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; scroll-margin-top: 100px; }

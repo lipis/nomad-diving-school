@@ -1,4 +1,6 @@
 ---
+import { Moon, Waves, Wind, Recycle, Fish, ArrowRight } from '@lucide/astro'
+const xpIcons = [Moon, Waves, Wind, Recycle]
 import Base from '../layouts/Base.astro'
 import PageHead from '../components/PageHead.astro'
 import PriceList from '../components/PriceList.astro'
@@ -27,7 +29,7 @@ const c = {
     <div>
       <h2>{c.packages[lang]}</h2>
       <p class="lead">{c.packagesLead[lang]}</p>
-      <a class="btn btn-outline" href={href(lang, 'dive-sites')} style="margin-top:24px">{c.sites[lang]} →</a>
+      <a class="btn btn-outline" href={href(lang, 'dive-sites')} style="margin-top:24px">{c.sites[lang]} <ArrowRight size={18} /></a>
     </div>
     <PriceList lang={lang} items={packages} />
   </section>
@@ -36,9 +38,9 @@ const c = {
     <div class="wrap">
       <h2>{c.more[lang]}</h2>
       <div class="xp">
-        {experiences.map((e) => (
-          <article><h3>{e.title[lang]}</h3><p>{e.text[lang]}</p></article>
-        ))}
+        {experiences.map((e, i) => { const I = xpIcons[i] ?? Fish; return (
+          <article><span class="xi"><I size={24} /></span><h3>{e.title[lang]}</h3><p>{e.text[lang]}</p></article>
+        ) })}
       </div>
     </div>
   </section>
@@ -46,6 +48,7 @@ const c = {
   <Cta lang={lang} />
 </Base>
 <style>
+  .xi { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--oc-white); color: var(--brand); margin-bottom: 14px; }
   .pk { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
   .xp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
   .xp article { background: var(--oc-white); border-radius: 20px; padding: 24px; }
