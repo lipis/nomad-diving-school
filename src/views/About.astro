@@ -15,7 +15,7 @@ const c = {
     en: 'Nomad Diving School is an SSI dive center and Instructor Training Center in Neos Marmaras. We keep groups small, so every diver gets real time with their instructor.',
     el: 'Το Nomad Diving School είναι καταδυτικό κέντρο SSI και κέντρο εκπαίδευσης εκπαιδευτών στον Νέο Μαρμαρά. Κρατάμε τις ομάδες μικρές, ώστε κάθε δύτης να έχει πραγματικό χρόνο με τον εκπαιδευτή του.',
   },
-  team: { en: 'Meet your instructors', el: 'Οι εκπαιδευτές σας' },
+  team: { en: 'Meet your instructor', el: 'Ο εκπαιδευτής σας' },
   partners: { en: 'Certified and equipped by', el: 'Πιστοποίηση και εξοπλισμός' },
   partnersLead: {
     en: 'We train to SSI standards, dive with Mares equipment, and are an official SSI Blue Oceans partner.',
@@ -58,7 +58,7 @@ const c = {
   <Cta lang={lang} />
 </Base>
 <style>
-  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .team { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 720px; gap: 24px; }
   .team article { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 28px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); }
   .team img { width: 160px; height: 160px; border-radius: 36px; object-fit: cover; }
   .role { color: var(--brand); font-weight: 700; margin: 4px 0 12px; }

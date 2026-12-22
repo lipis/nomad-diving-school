@@ -10,7 +10,6 @@ import boatImg from '../assets/images/boat.jpg'
 import finsImg from '../assets/images/fins.jpg'
 import shopImg from '../assets/images/shop.jpg'
 import giankosImg from '../assets/images/giankos.jpg'
-import viviImg from '../assets/images/vivi.jpg'
 import ssiImg from '../assets/images/ssi.png'
 import maresImg from '../assets/images/mares.png'
 import blueOceansImg from '../assets/images/blue-oceans.png'
@@ -45,7 +44,6 @@ export const img = {
   fins: finsImg,
   shop: shopImg,
   giankos: giankosImg,
-  vivi: viviImg,
   ssi: ssiImg,
   mares: maresImg,
   blueOceans: blueOceansImg,
@@ -193,17 +191,6 @@ export const team = [
     motto: { en: 'Always be calm.', el: 'Πάντα ήρεμοι.' } as T,
     image: img.giankos,
   },
-  {
-    name: { en: 'Vivi Michel', el: 'Vivi Michel' } as T,
-    role: { en: 'Instructor and marine ecologist', el: 'Εκπαιδεύτρια και θαλάσσια οικολόγος' } as T,
-    facts: [
-      { en: 'SSI and CMAS instructor, PADI Divemaster', el: 'Εκπαιδεύτρια SSI και CMAS, PADI Divemaster' },
-      { en: 'More than 6,000 logged dives', el: 'Πάνω από 6.000 καταδύσεις' },
-      { en: 'Underwater photographer and videographer', el: 'Υποβρύχια φωτογράφος και βιντεογράφος' },
-    ] as T[],
-    motto: { en: 'Always bring your camera.', el: 'Πάντα μαζί την κάμερα.' } as T,
-    image: img.vivi,
-  },
 ]
 
 export const reviews = [
@@ -244,8 +231,8 @@ export const pageMeta: Record<string, { title: T; description: T }> = {
   about: {
     title: { en: 'About Nomad Diving School and our team', el: 'Σχετικά με το Nomad Diving School και την ομάδα μας' },
     description: {
-      en: 'Meet Giankos and Vivi, the instructors behind Nomad Diving School, an SSI Instructor Training Center in Halkidiki.',
-      el: 'Γνωρίστε τον Γιάγκο και τη Vivi, τους εκπαιδευτές του Nomad Diving School, κέντρου εκπαίδευσης εκπαιδευτών SSI στη Χαλκιδική.',
+      en: 'Meet Giankos, the instructor behind Nomad Diving School, an SSI Instructor Training Center in Halkidiki.',
+      el: 'Γνωρίστε τον Γιάγκο, τον εκπαιδευτή του Nomad Diving School, κέντρου εκπαίδευσης εκπαιδευτών SSI στη Χαλκιδική.',
     },
   },
   contact: {
