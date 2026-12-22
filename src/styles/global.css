@@ -63,3 +63,4 @@ h3 { font-size: 22px; letter-spacing: -0.02em; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+.tint + .cta-wrap { margin-top: clamp(48px, 7vw, 88px); }
