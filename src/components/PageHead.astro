@@ -1,5 +1,7 @@
 ---
-interface Props { eyebrow: string; title: string; lead?: string; image?: string }
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+interface Props { eyebrow: string; title: string; lead?: string; image?: ImageMetadata }
 const { eyebrow, title, lead, image } = Astro.props
 ---
 <section class={`wrap page-head${image ? ' with-image' : ''}`}>
@@ -8,7 +10,7 @@ const { eyebrow, title, lead, image } = Astro.props
     <h1>{title}</h1>
     {lead && <p class="lead">{lead}</p>}
   </div>
-  {image && <img src={image} alt="" width="900" height="675" />}
+  {image && <Image src={image} alt="" widths={[500, 1000]} sizes="(max-width: 900px) 100vw, 480px" loading="eager" />}
 </section>
 <style>
   .with-image { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(24px, 5vw, 64px); align-items: center; }

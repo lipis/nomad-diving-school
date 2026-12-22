@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import PageHead from '../components/PageHead.astro'
 import Cta from '../components/Cta.astro'
@@ -42,7 +43,7 @@ const c = {
   </section>
 
   <section class="wrap">
-    <figure class="wide"><img src={img.wide} alt="" width="1800" height="900" loading="lazy" /></figure>
+    <figure class="wide"><Image src={img.wide} alt="" widths={[800, 1600, 2400]} sizes="(max-width: 1280px) 100vw, 1200px" /></figure>
     <p class="which">{c.which[lang]} <a class="link" href={href(lang, 'contact')}>{c.ask[lang]} →</a></p>
   </section>
 

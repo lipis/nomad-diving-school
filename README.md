@@ -18,10 +18,10 @@ npm run build    # outputs to dist/
 - `src/i18n.ts`: languages, page list, links and shared UI strings.
 - `src/views/`: one component per page, rendered for each language by the thin wrappers in `src/pages/` (English) and `src/pages/el/` (Greek).
 - `src/pages/og/[lang]/[page].png.ts`: Open Graph share images, generated at build time with satori.
+- `src/assets/images/`: photos, optimised to responsive WebP at build time by `astro:assets`.
 - `src/styles/global.css`: Open Color tokens and shared styles.
 
 ## To do
 
-- Move photos from Wix (`static.wixstatic.com`) into `public/images`.
 - Point `www.nomaddivingschool.com` at GitHub Pages, then update `site` and `base` in `astro.config.mjs`.
 - Self-host the map instead of the Google Maps embed, if wanted.

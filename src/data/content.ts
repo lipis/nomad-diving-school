@@ -1,9 +1,19 @@
 // Public business info, as already published on the current website, the 2026 price list,
 // Google Maps and the SSI dive center listing. Nothing private goes here.
 import type { T } from '../i18n'
-
-const wix = (id: string, w: number, h: number) =>
-  `https://static.wixstatic.com/media/${id}/v1/fill/w_${w},h_${h},al_c,q_80/image.jpg`
+import logoImg from '../assets/images/logo.png'
+import heroImg from '../assets/images/hero.jpg'
+import tryScubaImg from '../assets/images/try-scuba.jpg'
+import openWaterImg from '../assets/images/open-water.jpg'
+import advancedImg from '../assets/images/advanced.jpg'
+import boatImg from '../assets/images/boat.jpg'
+import finsImg from '../assets/images/fins.jpg'
+import shopImg from '../assets/images/shop.jpg'
+import giankosImg from '../assets/images/giankos.jpg'
+import viviImg from '../assets/images/vivi.jpg'
+import ssiImg from '../assets/images/ssi.png'
+import maresImg from '../assets/images/mares.png'
+import blueOceansImg from '../assets/images/blue-oceans.png'
 
 export const site = {
   name: 'Nomad Diving School',
@@ -23,22 +33,21 @@ export const site = {
   hours: { en: 'Every day, 9:00 to 21:00 in season', el: 'Καθημερινά, 9:00 έως 21:00 τη σεζόν' } as T,
 }
 
-// TODO: move these into public/images once they are exported from Wix.
 export const img = {
-  logo: wix('fe7778_832352d5fc944c13bc94e42fcda56349~mv2.png', 160, 160),
-  hero: wix('fe7778_f46012204a604d29bfaaa58f90d100af~mv2.png', 1000, 1300),
-  tryScuba: wix('fe7778_1b4e50cf944e4dcb916689509b6ff415~mv2.png', 900, 675),
-  openWater: wix('fe7778_d31a25e81a3c4d188f7dd05d75226014~mv2.jpg', 900, 675),
-  advanced: wix('fe7778_d405ca3523e4485fb322d60c71419f3b~mv2.jpg', 900, 675),
-  boat: wix('fe7778_a968c4025b4d489cb895ae18d6c6a201.jpg', 900, 675),
-  wide: wix('fe7778_a968c4025b4d489cb895ae18d6c6a201.jpg', 1800, 900),
-  fins: wix('fe7778_a62f95c4670b4c83a2a2a7c35040a90b~mv2_d_4352_3264_s_4_2.jpg', 900, 675),
-  shop: wix('fe7778_4583f01a279742b9b8b32f04b8af3a9b~mv2.jpg', 1200, 800),
-  giankos: wix('fe7778_3813fbb6ce934073af2de819b6591c74~mv2.jpg', 400, 400),
-  vivi: wix('fe7778_c644b0c679d24ed2a1384c50d2cef901~mv2.jpg', 400, 400),
-  ssi: `https://static.wixstatic.com/media/fe7778_993eaa4b92a2470386a3210e7d538428~mv2.jpg/v1/fit/w_370,h_170,al_c/ssi.png`,
-  mares: `https://static.wixstatic.com/media/fe7778_a8ef4b9b03fc456fb5e40ad6d8f0c113~mv2.png/v1/fit/w_320,h_210,al_c/mares.png`,
-  blueOceans: `https://static.wixstatic.com/media/fe7778_cc65b436c31940a9a8ceffc881264e66~mv2.png/v1/fit/w_240,h_240,al_c/blue-oceans.png`,
+  logo: logoImg,
+  hero: heroImg,
+  tryScuba: tryScubaImg,
+  openWater: openWaterImg,
+  advanced: advancedImg,
+  boat: boatImg,
+  wide: boatImg,
+  fins: finsImg,
+  shop: shopImg,
+  giankos: giankosImg,
+  vivi: viviImg,
+  ssi: ssiImg,
+  mares: maresImg,
+  blueOceans: blueOceansImg,
 }
 
 export type Item = { name: string | T; detail?: T; price?: number; own?: number }

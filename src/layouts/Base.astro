@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import '../styles/global.css'
 import { href, langs, meta, pages, ui, type Lang, type Page } from '../i18n'
 import { site, img, pageMeta } from '../data/content'
@@ -71,7 +72,7 @@ const navPages = pages.filter((p) => p !== 'home')
   <body>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="logo" href={href(lang, 'home')}><img src={img.logo} alt="" width="36" height="36" />{site.name}</a>
+        <a class="logo" href={href(lang, 'home')}><Image src={img.logo} alt="" width={72} height={54} loading="eager" />{site.name}</a>
         <nav class="menu" id="menu" aria-label="Main">
           {navPages.map((p) => (
             <a href={href(lang, p)} aria-current={p === page ? 'page' : undefined}>{ui.nav[p][lang]}</a>
@@ -103,7 +104,7 @@ const navPages = pages.filter((p) => p !== 'home')
     <footer class="site-footer">
       <div class="wrap cols">
         <div>
-          <a class="logo" href={href(lang, 'home')}><img src={img.logo} alt="" width="36" height="36" />{site.name}</a>
+          <a class="logo" href={href(lang, 'home')}><Image src={img.logo} alt="" width={72} height={54} loading="eager" />{site.name}</a>
           <p>{ui.rights[lang]}</p>
           <p class="langs">
             {langs.map((l) => (
@@ -136,7 +137,7 @@ const navPages = pages.filter((p) => p !== 'home')
   .site-header { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--oc-gray-2); }
   .bar { display: flex; align-items: center; gap: 24px; height: 80px; }
   .logo { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; white-space: nowrap; }
-  .logo img { border-radius: 8px; }
+  .logo img { width: 40px; height: auto; border-radius: 6px; }
   .menu { margin-left: auto; display: flex; gap: 26px; font-weight: 600; color: var(--muted); }
   .menu a:hover, .menu a[aria-current] { color: var(--brand); }
   .menu-btn { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer; }

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import Base from '../layouts/Base.astro'
 import PageHead from '../components/PageHead.astro'
 import Reviews from '../components/Reviews.astro'
@@ -30,7 +31,7 @@ const c = {
     <div class="team">
       {team.map((p) => (
         <article>
-          <img src={p.image} alt="" width="160" height="160" loading="lazy" />
+          <Image src={p.image} alt="" width={320} height={320} />
           <div>
             <h3>{p.name[lang]}</h3>
             <p class="role">{p.role[lang]}</p>
@@ -46,9 +47,9 @@ const c = {
     <div class="wrap partners">
       <div><h2>{c.partners[lang]}</h2><p class="lead">{c.partnersLead[lang]}</p></div>
       <div class="logos">
-        <img src={img.ssi} alt="SSI, Scuba Schools International" loading="lazy" />
-        <img src={img.mares} alt="Mares" loading="lazy" />
-        <img src={img.blueOceans} alt="SSI Blue Oceans" loading="lazy" />
+        <Image src={img.ssi} alt="SSI, Scuba Schools International" height={168} />
+        <Image src={img.mares} alt="Mares" height={168} />
+        <Image src={img.blueOceans} alt="SSI Blue Oceans" height={168} />
       </div>
     </div>
   </section>
