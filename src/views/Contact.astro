@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import { ui, type Lang } from '../i18n'
+import { site } from '../data/content'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const c = {
+  eyebrow: { en: 'Contact and booking', el: 'Επικοινωνία και κρατήσεις' },
+  title: { en: 'Book your dive', el: 'Κλείστε την κατάδυσή σας' },
+  lead: {
+    en: 'Call, email or drop by the shop in Neos Marmaras. Tell us what you would like to do and when, and we will get back to you quickly.',
+    el: 'Καλέστε, στείλτε email ή περάστε από το κατάστημα στον Νέο Μαρμαρά. Πείτε μας τι θέλετε να κάνετε και πότε, και θα σας απαντήσουμε γρήγορα.',
+  },
+  phone: { en: 'Phone', el: 'Τηλέφωνο' },
+  email: { en: 'Email', el: 'Email' },
+  address: { en: 'Address', el: 'Διεύθυνση' },
+  hours: { en: 'Hours', el: 'Ωράριο' },
+  social: { en: 'Follow us', el: 'Ακολουθήστε μας' },
+  subject: { en: 'Booking request', el: 'Αίτημα κράτησης' },
+  write: { en: 'Send us an email', el: 'Στείλτε μας email' },
+  mapTitle: { en: 'Map of Nomad Diving School in Neos Marmaras', el: 'Χάρτης του Nomad Diving School στον Νέο Μαρμαρά' },
+}
+const rows = [
+  { k: c.phone, v: site.phone, to: site.phoneHref },
+  { k: c.email, v: site.email, to: `mailto:${site.email}` },
+  { k: c.address, v: site.address[lang], to: site.maps },
+  { k: c.hours, v: site.hours[lang] },
+]
+---
+<Base lang={lang} page="contact">
+  <PageHead eyebrow={c.eyebrow[lang]} title={c.title[lang]} lead={c.lead[lang]} />
+  <section class="wrap grid">
+    <div>
+      <dl class="info">
+        {rows.map((r) => (
+          <div><dt>{r.k[lang]}</dt><dd>{r.to ? <a href={r.to}>{r.v}</a> : r.v}</dd></div>
+        ))}
+        <div><dt>{c.social[lang]}</dt><dd class="social"><a href={site.instagram}>Instagram</a><a href={site.facebook}>Facebook</a></dd></div>
+      </dl>
+      <div class="ctas">
+        <a class="btn btn-primary" href={site.phoneHref}>{ui.call[lang]} {site.phone}</a>
+        <a class="btn btn-outline" href={`mailto:${site.email}?subject=${encodeURIComponent(c.subject[lang])}`}>{c.write[lang]}</a>
+        <a class="btn btn-outline" href={site.maps}>{ui.directions[lang]}</a>
+      </div>
+    </div>
+    <iframe class="map" src={site.mapEmbed} title={c.mapTitle[lang]} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .info { display: grid; border-top: 1px solid var(--line); }
+  .info div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .info dt { color: var(--soft); font-weight: 600; }
+  .info dd { margin: 0; font-weight: 700; }
+  .info a:hover { color: var(--brand); }
+  .social { display: flex; gap: 16px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .map { width: 100%; aspect-ratio: 1; border: 0; border-radius: var(--radius); background: var(--oc-gray-1); }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .map { aspect-ratio: 4 / 3; } }
+  @media (max-width: 480px) { .info div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>

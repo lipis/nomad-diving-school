@@ -1,0 +1,17 @@
+---
+interface Props { eyebrow: string; title: string; lead?: string; image?: string }
+const { eyebrow, title, lead, image } = Astro.props
+---
+<section class={`wrap page-head${image ? ' with-image' : ''}`}>
+  <div>
+    <span class="eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+  {image && <img src={image} alt="" width="900" height="675" />}
+</section>
+<style>
+  .with-image { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .with-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; }
+  @media (max-width: 900px) { .with-image { grid-template-columns: minmax(0, 1fr); } }
+</style>

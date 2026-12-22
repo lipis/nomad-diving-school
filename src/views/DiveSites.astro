@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import Cta from '../components/Cta.astro'
+import { href, type Lang } from '../i18n'
+import { site, img, diveSites } from '../data/content'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const c = {
+  eyebrow: { en: 'West coast of Sithonia', el: 'Δυτική ακτή της Σιθωνίας' },
+  title: { en: 'Clear water, rocky reefs, lots of life', el: 'Καθαρά νερά, βραχώδεις ύφαλοι, πολλή ζωή' },
+  lead: {
+    en: 'Neos Marmaras sits on the Toroneos Gulf, with sheltered bays and reefs a short boat ride from the harbour.',
+    el: 'Ο Νέος Μαρμαράς βρίσκεται στον Τορωναίο κόλπο, με προστατευμένους όρμους και υφάλους λίγο έξω από το λιμάνι.',
+  },
+  top: { en: 'Top-rated sites', el: 'Τα πιο αγαπημένα σημεία' },
+  topLead: { en: 'Rated by divers in their MySSI logbooks.', el: 'Βαθμολογίες δυτών από το ημερολόγιο καταδύσεων MySSI.' },
+  rated: { en: 'diver rating', el: 'βαθμολογία δυτών' },
+  which: {
+    en: 'We pick the site each day based on the weather and the group. Not sure what fits you?',
+    el: 'Διαλέγουμε το σημείο κάθε μέρα ανάλογα με τον καιρό και την ομάδα. Δεν ξέρετε τι σας ταιριάζει;',
+  },
+  ask: { en: 'Ask us', el: 'Ρωτήστε μας' },
+  ssi: { en: 'See them on SSI', el: 'Δείτε τα στην SSI' },
+}
+---
+<Base lang={lang} page="dive-sites">
+  <PageHead eyebrow={c.eyebrow[lang]} title={c.title[lang]} lead={c.lead[lang]} image={img.tryScuba} />
+
+  <section class="wrap section">
+    <h2>{c.top[lang]}</h2>
+    <p class="lead">{c.topLead[lang]} <a href={site.ssi} class="link">{c.ssi[lang]} →</a></p>
+    <ol class="sites">
+      {diveSites.map((s, i) => (
+        <li>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.name}</h3>
+          <span class="r"><span class="stars">★</span> {s.rating} <small>{c.rated[lang]}</small></span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <figure class="wide"><img src={img.wide} alt="" width="1800" height="900" loading="lazy" /></figure>
+    <p class="which">{c.which[lang]} <a class="link" href={href(lang, 'contact')}>{c.ask[lang]} →</a></p>
+  </section>
+
+  <Cta lang={lang} />
+</Base>
+<style>
+  .link { color: var(--brand); font-weight: 700; }
+  .sites { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .sites li { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: grid; gap: 10px; }
+  .n { font-weight: 800; color: var(--oc-cyan-3); font-size: 40px; line-height: 1; }
+  .r { font-weight: 800; font-size: 20px; }
+  .r small { font-weight: 500; color: var(--soft); font-size: 14px; }
+  .wide img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 32px; }
+  .wide { margin: 0; }
+  .which { font-size: 19px; margin-top: 24px; color: var(--muted); }
+  @media (max-width: 800px) { .sites { grid-template-columns: minmax(0, 1fr); } }
+</style>

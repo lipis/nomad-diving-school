@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import Reviews from '../components/Reviews.astro'
+import Cta from '../components/Cta.astro'
+import { type Lang } from '../i18n'
+import { img, team } from '../data/content'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const c = {
+  eyebrow: { en: 'About us', el: 'Σχετικά με εμάς' },
+  title: { en: 'A small dive school with a big love for the sea', el: 'Μια μικρή σχολή κατάδυσης με μεγάλη αγάπη για τη θάλασσα' },
+  lead: {
+    en: 'Nomad Diving School is an SSI dive center and Instructor Training Center in Neos Marmaras. We keep groups small, so every diver gets real time with their instructor.',
+    el: 'Το Nomad Diving School είναι καταδυτικό κέντρο SSI και κέντρο εκπαίδευσης εκπαιδευτών στον Νέο Μαρμαρά. Κρατάμε τις ομάδες μικρές, ώστε κάθε δύτης να έχει πραγματικό χρόνο με τον εκπαιδευτή του.',
+  },
+  team: { en: 'Meet your instructors', el: 'Οι εκπαιδευτές σας' },
+  partners: { en: 'Certified and equipped by', el: 'Πιστοποίηση και εξοπλισμός' },
+  partnersLead: {
+    en: 'We train to SSI standards, dive with Mares equipment, and are an official SSI Blue Oceans partner.',
+    el: 'Εκπαιδεύουμε με τα πρότυπα της SSI, καταδυόμαστε με εξοπλισμό Mares και είμαστε επίσημος συνεργάτης του SSI Blue Oceans.',
+  },
+}
+---
+<Base lang={lang} page="about">
+  <PageHead eyebrow={c.eyebrow[lang]} title={c.title[lang]} lead={c.lead[lang]} image={img.shop} />
+
+  <section class="wrap section">
+    <h2>{c.team[lang]}</h2>
+    <div class="team">
+      {team.map((p) => (
+        <article>
+          <img src={p.image} alt="" width="160" height="160" loading="lazy" />
+          <div>
+            <h3>{p.name[lang]}</h3>
+            <p class="role">{p.role[lang]}</p>
+            <ul>{p.facts.map((f) => <li>{f[lang]}</li>)}</ul>
+            <q>{p.motto[lang]}</q>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="tint section">
+    <div class="wrap partners">
+      <div><h2>{c.partners[lang]}</h2><p class="lead">{c.partnersLead[lang]}</p></div>
+      <div class="logos">
+        <img src={img.ssi} alt="SSI, Scuba Schools International" loading="lazy" />
+        <img src={img.mares} alt="Mares" loading="lazy" />
+        <img src={img.blueOceans} alt="SSI Blue Oceans" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <Reviews lang={lang} />
+  <Cta lang={lang} />
+</Base>
+<style>
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .team article { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 28px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .team img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+  .role { color: var(--brand); font-weight: 700; margin: 4px 0 12px; }
+  .team ul { padding-left: 1.1em; color: var(--muted); margin-bottom: 14px; }
+  .team q { font-weight: 800; font-size: 19px; }
+  .partners { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .logos { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+  .logos img { height: 84px; width: auto; background: var(--oc-white); border-radius: 16px; padding: 10px 16px; }
+  @media (max-width: 960px) { .team, .partners { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .team article { grid-template-columns: minmax(0, 1fr); } .team img { width: 120px; height: 120px; } }
+</style>

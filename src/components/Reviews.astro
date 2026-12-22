@@ -1,0 +1,29 @@
+---
+import { site, reviews } from '../data/content'
+import { ui, type Lang } from '../i18n'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const read = { en: 'Read them on Google', el: 'Διαβάστε τις στο Google' }
+---
+<section class="wrap section" id="reviews">
+  <div class="score">
+    <b>{site.rating.score}</b>
+    <div><span class="stars">★★★★★</span><br />{site.rating.count} {ui.reviews[lang]}</div>
+    <a class="btn btn-outline" href={site.maps}>{read[lang]}</a>
+  </div>
+  <div class="quotes">
+    {reviews.map((r) => (
+      <blockquote lang="en"><p>“{r.quote}”</p><cite>{r.author} · {ui.googleReview[lang]}</cite></blockquote>
+    ))}
+  </div>
+</section>
+<style>
+  .score { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-bottom: 32px; }
+  .score b { font-size: clamp(64px, 8vw, 96px); line-height: 1; letter-spacing: -0.05em; color: var(--brand); }
+  .score .btn { margin-left: auto; }
+  .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  blockquote { border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  blockquote p { font-size: 18px; font-weight: 600; flex: 1; }
+  cite { font-style: normal; color: var(--soft); font-size: 14px; }
+  @media (max-width: 900px) { .quotes { grid-template-columns: minmax(0, 1fr); } .score .btn { margin-left: 0; } }
+</style>

@@ -1,0 +1,29 @@
+---
+import { site } from '../data/content'
+import { ui, type Lang } from '../i18n'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const copy = {
+  title: { en: 'See you in the water.', el: 'Τα λέμε στο νερό.' },
+}
+---
+<section class="wrap">
+  <div class="cta">
+    <div>
+      <h2>{copy.title[lang]}</h2>
+      <p>{site.address[lang]} · {site.hours[lang]}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-light" href={site.phoneHref}>{ui.call[lang]} {site.phone}</a>
+      <a class="btn ghost" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { background: var(--brand); color: var(--oc-white); border-radius: 32px; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .cta h2 { margin-bottom: 8px; }
+  .cta p { color: var(--oc-cyan-0); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ghost { border-color: var(--oc-cyan-2); }
+  @media (max-width: 520px) { .btn { white-space: normal; } }
+</style>

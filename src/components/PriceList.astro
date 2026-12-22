@@ -1,0 +1,20 @@
+---
+import type { Item } from '../data/content'
+import { ui, type Lang } from '../i18n'
+interface Props { lang: Lang; items: Item[] }
+const { lang, items } = Astro.props
+const name = (n: Item['name']) => (typeof n === 'string' ? n : n[lang])
+const eur = (n: number) => (lang === 'el' ? `${n} €` : `€${n}`)
+---
+<ul class="price-list">
+  {items.map((i) => (
+    <li>
+      <b>{name(i.name)}</b>
+      {i.detail && <small>{i.detail[lang]}</small>}
+      <span class="amount">
+        {i.price ? eur(i.price) : ui.askUs[lang]}
+        {i.own && <small>{eur(i.own)} {ui.ownGear[lang]}</small>}
+      </span>
+    </li>
+  ))}
+</ul>

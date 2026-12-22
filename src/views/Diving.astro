@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import PriceList from '../components/PriceList.astro'
+import Cta from '../components/Cta.astro'
+import { href, type Lang } from '../i18n'
+import { img, packages, experiences } from '../data/content'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const c = {
+  eyebrow: { en: 'For certified divers', el: 'Για πιστοποιημένους δύτες' },
+  title: { en: 'Guided boat dives around Sithonia', el: 'Καταδύσεις με σκάφος γύρω από τη Σιθωνία' },
+  lead: {
+    en: 'Two dives a day with a guide who knows every site. Full equipment included, or bring your own and pay less.',
+    el: 'Δύο καταδύσεις την ημέρα με οδηγό που ξέρει κάθε σημείο. Με πλήρη εξοπλισμό, ή φέρτε τον δικό σας και πληρώστε λιγότερο.',
+  },
+  packages: { en: 'Dive packages', el: 'Πακέτα καταδύσεων' },
+  packagesLead: { en: 'Prices per diver. The more you dive, the less each dive costs.', el: 'Τιμές ανά δύτη. Όσο περισσότερο καταδύεστε, τόσο φθηνότερη η κάθε κατάδυση.' },
+  more: { en: 'More ways to get in the water', el: 'Κι άλλοι τρόποι να μπείτε στο νερό' },
+  sites: { en: 'See the dive sites', el: 'Δείτε τα σημεία κατάδυσης' },
+}
+---
+<Base lang={lang} page="diving">
+  <PageHead eyebrow={c.eyebrow[lang]} title={c.title[lang]} lead={c.lead[lang]} image={img.advanced} />
+
+  <section class="wrap section pk">
+    <div>
+      <h2>{c.packages[lang]}</h2>
+      <p class="lead">{c.packagesLead[lang]}</p>
+      <a class="btn btn-outline" href={href(lang, 'dive-sites')} style="margin-top:24px">{c.sites[lang]} →</a>
+    </div>
+    <PriceList lang={lang} items={packages} />
+  </section>
+
+  <section class="tint section">
+    <div class="wrap">
+      <h2>{c.more[lang]}</h2>
+      <div class="xp">
+        {experiences.map((e) => (
+          <article><h3>{e.title[lang]}</h3><p>{e.text[lang]}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta lang={lang} />
+</Base>
+<style>
+  .pk { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .xp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .xp article { background: var(--oc-white); border-radius: 20px; padding: 24px; }
+  .xp p { color: var(--muted); margin-top: 8px; }
+  @media (max-width: 1000px) { .xp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .pk { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .xp { grid-template-columns: minmax(0, 1fr); } }
+</style>

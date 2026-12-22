@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro'
+import Cta from '../components/Cta.astro'
+import Reviews from '../components/Reviews.astro'
+import { href, ui, type Lang } from '../i18n'
+import { site, img, reviews, team } from '../data/content'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const eur = (n: number) => (lang === 'el' ? `${n} €` : `€${n}`)
+
+const c = {
+  h1a: { en: 'Your first breath', el: 'Η πρώτη σας ανάσα' },
+  h1b: { en: 'underwater.', el: 'κάτω από το νερό.' },
+  sub: {
+    en: 'Small-group SSI courses and guided dives in the clear water of Neos Marmaras, Sithonia.',
+    el: 'Σεμινάρια SSI και καταδύσεις με οδηγό, σε μικρές ομάδες, στα καθαρά νερά του Νέου Μαρμαρά στη Σιθωνία.',
+  },
+  try: { en: 'Book Try Scuba', el: 'Δοκιμαστική κατάδυση' },
+  all: { en: 'All courses', el: 'Όλα τα σεμινάρια' },
+  open: { en: 'Open daily · 9:00–21:00', el: 'Ανοιχτά καθημερινά · 9:00–21:00' },
+  stats: [
+    { v: { en: '22 yrs', el: '22 χρόνια' }, l: { en: 'diving experience', el: 'εμπειρία στην κατάδυση' } },
+    { v: { en: '10,000+', el: '10.000+' }, l: { en: 'dives logged', el: 'καταδύσεις' } },
+    { v: { en: 'SSI', el: 'SSI' }, l: { en: 'Instructor Training Center', el: 'Κέντρο εκπαίδευσης εκπαιδευτών' } },
+  ],
+  pick: { en: 'Pick your first dive', el: 'Διαλέξτε την πρώτη σας κατάδυση' },
+  team: { en: 'Dive with people who live here', el: 'Καταδυθείτε με ανθρώπους που ζουν εδώ' },
+  teamSub: {
+    en: 'Giankos has been diving these reefs for over two decades. Vivi is a marine ecologist who knows the fish by name.',
+    el: 'Ο Γιάγκος καταδύεται σε αυτούς τους υφάλους πάνω από δύο δεκαετίες. Η Vivi είναι θαλάσσια οικολόγος και ξέρει κάθε ψάρι με το όνομά του.',
+  },
+  meet: { en: 'Meet the team', el: 'Γνωρίστε την ομάδα' },
+}
+
+const offers = [
+  {
+    title: { en: 'Try Scuba', el: 'Δοκιμαστική κατάδυση' },
+    text: { en: '2 hours, no experience needed. Certificate included.', el: '2 ώρες, χωρίς εμπειρία. Με βεβαίωση συμμετοχής.' },
+    price: 100, image: img.tryScuba, to: href(lang, 'courses', '#try-scuba'),
+  },
+  {
+    title: { en: 'Open Water Diver', el: 'Open Water Diver' },
+    text: { en: '3 days to a lifetime certification, valid worldwide.', el: '3 ημέρες για δίπλωμα ζωής, με παγκόσμια ισχύ.' },
+    price: 500, image: img.openWater, to: href(lang, 'courses', '#beginner'),
+  },
+  {
+    title: { en: '2 guided boat dives', el: '2 καταδύσεις με σκάφος' },
+    text: { en: 'For certified divers. One day, full equipment.', el: 'Για πιστοποιημένους δύτες. Μία ημέρα, με πλήρη εξοπλισμό.' },
+    price: 130, image: img.boat, to: href(lang, 'diving'),
+  },
+]
+---
+<Base lang={lang} page="home">
+  <section class="wrap hero">
+    <div>
+      <a class="eyebrow" href={site.maps}><span class="stars" aria-hidden="true">★</span> {site.rating.score} · {site.rating.count} {ui.reviews[lang]}</a>
+      <h1>{c.h1a[lang]} <em>{c.h1b[lang]}</em></h1>
+      <p class="lead">{c.sub[lang]}</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href={href(lang, 'contact')}>{c.try[lang]} · {eur(100)}</a>
+        <a class="btn btn-outline" href={href(lang, 'courses')}>{c.all[lang]}</a>
+      </div>
+      <dl class="stats">
+        {c.stats.map((s) => <div><dt>{s.v[lang]}</dt><dd>{s.l[lang]}</dd></div>)}
+      </dl>
+    </div>
+    <figure class="photo">
+      <img src={img.hero} alt="" width="1000" height="1300" fetchpriority="high" />
+      <span class="tag">{c.open[lang]}</span>
+      <blockquote class="float" lang="en">
+        <span class="stars" aria-label="5/5">★★★★★</span>
+        <p>“{reviews[0].quote}”</p>
+        <cite>{reviews[0].author} · {ui.googleReview[lang]}</cite>
+      </blockquote>
+    </figure>
+  </section>
+
+  <section class="tint section">
+    <div class="wrap">
+      <h2>{c.pick[lang]}</h2>
+      <div class="cards">
+        {offers.map((o) => (
+          <a class="card" href={o.to}>
+            <img src={o.image} alt="" width="900" height="675" loading="lazy" />
+            <div>
+              <h3>{o.title[lang]}</h3>
+              <p>{o.text[lang]}</p>
+              <span class="price"><b>{eur(o.price)}</b><span>{ui.learnMore[lang]} →</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section team">
+    <div>
+      <h2>{c.team[lang]}</h2>
+      <p class="lead">{c.teamSub[lang]}</p>
+      <a class="btn btn-outline" href={href(lang, 'about')} style="margin-top:28px">{c.meet[lang]}</a>
+    </div>
+    <div class="people">
+      {team.map((p) => (
+        <article class="person">
+          <img src={p.image} alt="" width="96" height="96" loading="lazy" />
+          <div><h3>{p.name[lang]}</h3><p>{p.role[lang]}</p><q>{p.motto[lang]}</q></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Reviews lang={lang} />
+  <Cta lang={lang} />
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(32px, 5vw, 64px); align-items: center; padding-block: clamp(32px, 5vw, 56px) clamp(64px, 8vw, 96px); }
+  h1 { margin: 22px 0 24px; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin: 36px 0 44px; }
+  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 24px clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); padding-top: 26px; }
+  .stats dt { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .stats dd { margin: 0; color: var(--soft); font-size: 14px; }
+  .photo { position: relative; margin: 0; }
+  .photo img { width: 100%; height: clamp(420px, 60vw, 640px); object-fit: cover; border-radius: 32px; }
+  .tag { position: absolute; right: 20px; top: 20px; background: var(--ink); color: var(--oc-white); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: 14px; }
+  .float { position: absolute; left: -40px; bottom: 44px; background: var(--oc-white); border-radius: 20px; padding: 18px 22px; box-shadow: 0 24px 60px rgb(33 37 41 / 0.16); max-width: 300px; }
+  .float p { font-weight: 700; margin: 4px 0; }
+  .float cite { font-style: normal; color: var(--soft); font-size: 14px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .card { background: var(--oc-white); border: 1px solid var(--oc-cyan-1); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s; }
+  .card:hover { transform: translateY(-3px); }
+  .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card > div { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .card p { color: var(--muted); margin: 8px 0 22px; flex: 1; }
+  .price { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 18px; }
+  .price b { font-size: 30px; letter-spacing: -0.03em; }
+  .price span { color: var(--brand); font-weight: 700; }
+
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
+  .people { display: grid; gap: 16px; }
+  .person { display: flex; gap: 20px; align-items: center; padding: 20px; border: 1px solid var(--line); border-radius: 20px; }
+  .person img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+  .person h3 { font-size: 19px; }
+  .person p { color: var(--soft); font-size: 15px; }
+  .person q { font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .hero, .team { grid-template-columns: minmax(0, 1fr); }
+    .float { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+    .cards { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) { .stats { grid-template-columns: repeat(2, auto); } }
+</style>

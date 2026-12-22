@@ -1,31 +1,60 @@
 ---
 import '../styles/global.css'
-import { site, images } from '../data/site'
+import { href, langs, meta, pages, ui, type Lang, type Page } from '../i18n'
+import { site, img, pageMeta } from '../data/content'
 
 interface Props {
-  title: string
-  description: string
+  lang: Lang
+  page: Page
 }
-const { title, description } = Astro.props
-const base = import.meta.env.BASE_URL
+const { lang, page } = Astro.props
+const m = pageMeta[page]
+const title = page === 'home' ? `${site.name} · ${m.title[lang]}` : `${m.title[lang]} · ${site.name}`
+const description = m.description[lang]
+const abs = (path: string) => new URL(path, Astro.site).href
+const url = abs(href(lang, page))
+const ogImage = abs(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/${lang}/${page}.png`)
+const other = langs.find((l) => l !== lang)!
+const navPages = pages.filter((p) => p !== 'home')
 ---
 <!doctype html>
-<html lang="en">
+<html lang={meta[lang].html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
+    <link rel="canonical" href={url} />
+    {langs.map((l) => <link rel="alternate" hreflang={meta[l].html} href={abs(href(l, page))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(href('en', page))} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={m.title[lang]} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={images.hero} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${m.title[lang]}`} />
+    <meta property="og:locale" content={meta[lang].locale} />
+    <meta property="og:locale:alternate" content={meta[other].locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={m.title[lang]} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
     <meta name="theme-color" content="#1098ad" />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
     <link rel="preconnect" href="https://static.wixstatic.com" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'SportsActivityLocation',
       name: site.name,
+      url: abs(href(lang, 'home')),
+      image: ogImage,
       telephone: site.phone,
       email: site.email,
       address: {
@@ -36,10 +65,102 @@ const base = import.meta.env.BASE_URL
         addressCountry: 'GR',
       },
       openingHours: 'Mo-Su 09:00-21:00',
-      sameAs: [site.instagram, site.facebook],
+      sameAs: [site.instagram, site.facebook, site.maps],
     })} />
   </head>
   <body>
-    <slot />
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="logo" href={href(lang, 'home')}><img src={img.logo} alt="" width="36" height="36" />{site.name}</a>
+        <details class="menu">
+          <summary aria-label={ui.menu[lang]}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </summary>
+          <nav aria-label="Main">
+            {navPages.map((p) => (
+              <a href={href(lang, p)} aria-current={p === page ? 'page' : undefined}>{ui.nav[p][lang]}</a>
+            ))}
+          </nav>
+        </details>
+        <a class="lang" href={href(other, page)} hreflang={meta[other].html} lang={meta[other].html} title={meta[other].name}>
+          <span class={`fi fi-${meta[other].flag}`} aria-hidden="true"></span>
+          <span>{other.toUpperCase()}</span>
+        </a>
+        <a class="btn btn-primary book" href={href(lang, 'contact')}>{ui.book[lang]}</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <a class="logo" href={href(lang, 'home')}><img src={img.logo} alt="" width="36" height="36" />{site.name}</a>
+          <p>{ui.rights[lang]}</p>
+          <p class="langs">
+            {langs.map((l) => (
+              <a href={href(l, page)} hreflang={meta[l].html} lang={meta[l].html} aria-current={l === lang ? 'true' : undefined}>
+                <span class={`fi fi-${meta[l].flag}`} aria-hidden="true"></span> {meta[l].name}
+              </a>
+            ))}
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          {navPages.map((p) => <a href={href(lang, p)}>{ui.nav[p][lang]}</a>)}
+        </nav>
+        <div class="contact">
+          <a href={site.phoneHref}>{site.phone}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <span>{site.address[lang]}</span>
+          <span class="social">
+            <a href={site.instagram}>Instagram</a>
+            <a href={site.facebook}>Facebook</a>
+            <a href={site.maps}>Google Maps</a>
+          </span>
+        </div>
+      </div>
+      <div class="wrap copy">© {new Date().getFullYear()} {site.name}</div>
+    </footer>
   </body>
 </html>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--oc-gray-2); }
+  .bar { display: flex; align-items: center; gap: 24px; height: 80px; }
+  .logo { display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; white-space: nowrap; }
+  .logo img { border-radius: 8px; }
+  .menu { margin-left: auto; }
+  .menu summary { display: none; list-style: none; cursor: pointer; width: 44px; height: 44px; place-items: center; border-radius: 12px; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav { display: flex; gap: 26px; font-weight: 600; color: var(--muted); }
+  .menu nav a:hover, .menu nav a[aria-current] { color: var(--brand); }
+  .lang { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+  .lang:hover { border-color: var(--brand); }
+  .lang .fi { width: 22px; line-height: 16px; border-radius: 3px; }
+
+  .site-footer { background: var(--oc-gray-9); color: var(--oc-gray-4); padding-block: 56px 32px; margin-top: clamp(48px, 7vw, 96px); font-size: 15px; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 40px; }
+  .site-footer .logo { color: var(--oc-white); margin-bottom: 12px; }
+  .site-footer nav, .contact { display: flex; flex-direction: column; gap: 8px; }
+  .site-footer a:hover { color: var(--oc-white); }
+  .langs { display: flex; gap: 18px; margin-top: 18px; }
+  .langs a { display: inline-flex; align-items: center; gap: 6px; }
+  .langs a[aria-current] { color: var(--oc-white); font-weight: 700; }
+  .social { display: flex; gap: 16px; margin-top: 8px; }
+  .copy { border-top: 1px solid var(--oc-gray-8); margin-top: 40px; padding-top: 20px; color: var(--oc-gray-6); }
+
+  @media (max-width: 960px) {
+    .bar { gap: 12px; height: 68px; }
+    .logo { font-size: 16px; }
+    .menu { order: 3; margin-left: 0; }
+    .menu summary { display: grid; }
+    .menu nav { display: none; }
+    .menu[open] nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 68px; left: 0; right: 0; background: var(--oc-white); border-bottom: 1px solid var(--line); padding: 8px clamp(16px, 4vw, 40px) 16px; font-size: 18px; }
+    .menu[open] nav a { padding: 12px 0; }
+    .lang { margin-left: auto; }
+    .book { display: none; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

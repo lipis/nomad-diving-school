@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro'
+import PageHead from '../components/PageHead.astro'
+import PriceList from '../components/PriceList.astro'
+import Cta from '../components/Cta.astro'
+import { type Lang } from '../i18n'
+import { img, courseGroups, included } from '../data/content'
+interface Props { lang: Lang }
+const { lang } = Astro.props
+const ids = ['try-scuba', 'beginner', 'continue', 'specialties', 'kids', 'pro']
+const c = {
+  eyebrow: { en: 'SSI courses · 2026 prices', el: 'Σεμινάρια SSI · τιμές 2026' },
+  title: { en: 'Learn to dive, then keep going', el: 'Μάθετε κατάδυση και συνεχίστε' },
+  lead: {
+    en: 'From your very first breath underwater to becoming an instructor. Every course is SSI certified and taught in small groups.',
+    el: 'Από την πρώτη σας ανάσα κάτω από το νερό μέχρι να γίνετε εκπαιδευτής. Όλα τα σεμινάρια είναι πιστοποιημένα από την SSI, σε μικρές ομάδες.',
+  },
+  included: { en: 'Every course includes', el: 'Κάθε σεμινάριο περιλαμβάνει' },
+  deposit: {
+    en: 'A 50% deposit confirms a course or dive package. It stays valid for one year.',
+    el: 'Μια προκαταβολή 50% επιβεβαιώνει το σεμινάριο ή το πακέτο καταδύσεων. Ισχύει για έναν χρόνο.',
+  },
+}
+---
+<Base lang={lang} page="courses">
+  <PageHead eyebrow={c.eyebrow[lang]} title={c.title[lang]} lead={c.lead[lang]} image={img.openWater} />
+
+  <section class="wrap included">
+    <h3>{c.included[lang]}</h3>
+    <ul>{included.map((i) => <li>{i[lang]}</li>)}</ul>
+    <p>{c.deposit[lang]}</p>
+  </section>
+
+  <div class="wrap groups">
+    {courseGroups.map((g, n) => (
+      <section class="group" id={ids[n]}>
+        <div>
+          <h2>{g.title[lang]}</h2>
+          {g.intro && <p class="lead">{g.intro[lang]}</p>}
+        </div>
+        <PriceList lang={lang} items={g.items} />
+      </section>
+    ))}
+  </div>
+
+  <Cta lang={lang} />
+</Base>
+<style>
+  .included { background: var(--brand-soft); border-radius: var(--radius); padding: 28px clamp(20px, 3vw, 36px); display: grid; gap: 12px; }
+  .included ul { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+  .included li { background: var(--oc-white); border-radius: 99px; padding: 6px 14px; font-weight: 600; }
+  .included li::before { content: '✓ '; color: var(--brand); }
+  .included p { color: var(--muted); font-size: 15px; }
+  .groups { display: grid; gap: clamp(48px, 7vw, 80px); padding-block: clamp(48px, 7vw, 88px) 0; }
+  .group { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; scroll-margin-top: 100px; }
+  .group h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  .group .lead { font-size: 17px; }
+  @media (max-width: 900px) { .group { grid-template-columns: minmax(0, 1fr); } }
+</style>
