@@ -138,8 +138,8 @@ const nav = [
   h1 em { font-style: normal; color: var(--brand); }
   .sub { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 32em; }
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin: 36px 0 44px; }
-  .stats { display: flex; flex-wrap: wrap; gap: 24px 44px; border-top: 1px solid var(--line); padding-top: 26px; }
-  .stats dt { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 24px clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); padding-top: 26px; }
+  .stats dt { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
   .stats dd { margin: 0; color: var(--oc-gray-6); font-size: 14px; }
 
   .photo { position: relative; margin: 0; }
